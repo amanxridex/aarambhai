@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Site Visit Requests | Aarambh Metrics</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="site-visit-requests.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <h1>Aarambh Metrics</h1>
+      <span>Site Visit Requests</span>
+    </div>
+
+    <div class="actions">
+      <input type="text" placeholder="Search name / phone">
+      <select>
+        <option>All Properties</option>
+        <option>Aarambh Heights</option>
+        <option>Green View Residency</option>
+      </select>
+      <select>
+        <option>Status: All</option>
+        <option>Pending</option>
+        <option>Scheduled</option>
+        <option>Completed</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+
+    <!-- STATS -->
+    <section class="stats">
+      <div class="stat-card">
+        <p>Total Requests</p>
+        <h2>640</h2>
+      </div>
+      <div class="stat-card">
+        <p>Pending</p>
+        <h2>212</h2>
+      </div>
+      <div class="stat-card">
+        <p>Scheduled</p>
+        <h2>318</h2>
+      </div>
+      <div class="stat-card">
+        <p>Completed</p>
+        <h2>110</h2>
+      </div>
+    </section>
+
+    <!-- TABLE -->
+    <section class="card">
+      <h3>Customers Requesting Site Visit</h3>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Property</th>
+              <th>Preferred Time</th>
+              <th>Interest</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Rahul Sharma</td>
+              <td>+91 98765 43210</td>
+              <td>Aarambh Heights</td>
+              <td>Today, 6–7 PM</td>
+              <td class="high">High</td>
+              <td>
+                <select class="status-dropdown pending" onchange="updateStatus(this)">
+                  <option value="pending" selected>Pending</option>
+                  <option value="scheduled">Scheduled</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </td>
+            </tr>
+
+            <tr>
+              <td>Anita Verma</td>
+              <td>+91 91234 56789</td>
+              <td>Green View Residency</td>
+              <td>Tomorrow, 11 AM</td>
+              <td class="medium">Medium</td>
+              <td>
+                <select class="status-dropdown scheduled" onchange="updateStatus(this)">
+                  <option value="pending">Pending</option>
+                  <option value="scheduled" selected>Scheduled</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </td>
+            </tr>
+
+            <tr>
+              <td>Mohit Singh</td>
+              <td>+91 99887 66554</td>
+              <td>Aarambh Heights</td>
+              <td>Yesterday, 4 PM</td>
+              <td class="high">High</td>
+              <td>
+                <select class="status-dropdown completed" onchange="updateStatus(this)">
+                  <option value="pending">Pending</option>
+                  <option value="scheduled">Scheduled</option>
+                  <option value="completed" selected>Completed</option>
+                </select>
+              </td>
+            </tr>
+
+            <tr>
+              <td>Pooja Mehta</td>
+              <td>+91 90123 44556</td>
+              <td>Elite Commercial Hub</td>
+              <td>Tomorrow, 2 PM</td>
+              <td class="low">Low</td>
+              <td>
+                <select class="status-dropdown pending" onchange="updateStatus(this)">
+                  <option value="pending" selected>Pending</option>
+                  <option value="scheduled">Scheduled</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- QUICK INSIGHT -->
+    <section class="insight">
+      <h3>Quick Insight</h3>
+      <p>
+        Most site visits are requested between <b>5–8 PM</b>.  
+        <b>Aarambh Heights</b> has the highest visit-to-conversion ratio.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- JS -->
+  <script>
+    function updateStatus(select) {
+      select.classList.remove("pending", "scheduled", "completed");
+      select.classList.add(select.value);
+    }
+  </script>
+
+</body>
+</html>

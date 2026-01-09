@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage Team | Aarambh Metrics</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="manage-team.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <h1>Aarambh Metrics</h1>
+      <span>Manage Team</span>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+
+    <!-- TEAM LEADERS -->
+    <section class="card">
+      <h3>Team Leaders</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Phone</th>
+            <th>Total Employees</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Rohit Malhotra</td>
+            <td>Sales – Residential</td>
+            <td>+91 98765 11111</td>
+            <td>6</td>
+            <td>
+              <button onclick="showEmployees('rohit')">View Employees</button>
+            </td>
+          </tr>
+
+          <tr>
+            <td>Neha Kapoor</td>
+            <td>Sales – Commercial</td>
+            <td>+91 98765 22222</td>
+            <td>4</td>
+            <td>
+              <button onclick="showEmployees('neha')">View Employees</button>
+            </td>
+          </tr>
+
+          <tr>
+            <td>Amit Singh</td>
+            <td>Channel Partners</td>
+            <td>+91 98765 33333</td>
+            <td>5</td>
+            <td>
+              <button onclick="showEmployees('amit')">View Employees</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- EMPLOYEES SECTION -->
+    <section class="card hidden" id="employeesSection">
+      <h3 id="leaderTitle">Employees</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Phone</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody id="employeesTable">
+          <!-- JS will inject -->
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- JS -->
+  <script>
+    const employeesData = {
+      rohit: [
+        { name: "Ajay Verma", role: "Sales Executive", phone: "+91 90001 11111", status: "Active" },
+        { name: "Kunal Shah", role: "Sales Executive", phone: "+91 90001 22222", status: "Active" },
+        { name: "Riya Mehta", role: "CRM Executive", phone: "+91 90001 33333", status: "On Leave" }
+      ],
+      neha: [
+        { name: "Suresh Patel", role: "Commercial Sales", phone: "+91 90002 11111", status: "Active" },
+        { name: "Ankit Jain", role: "Leasing Executive", phone: "+91 90002 22222", status: "Active" }
+      ],
+      amit: [
+        { name: "Deepak Yadav", role: "Partner Manager", phone: "+91 90003 11111", status: "Active" },
+        { name: "Nitin Rao", role: "Partner Support", phone: "+91 90003 22222", status: "Inactive" }
+      ]
+    };
+
+    function showEmployees(leader) {
+      const section = document.getElementById("employeesSection");
+      const table = document.getElementById("employeesTable");
+      const title = document.getElementById("leaderTitle");
+
+      table.innerHTML = "";
+      title.innerText = "Employees under " + leader.toUpperCase();
+
+      employeesData[leader].forEach(emp => {
+        table.innerHTML += `
+          <tr>
+            <td>${emp.name}</td>
+            <td>${emp.role}</td>
+            <td>${emp.phone}</td>
+            <td class="${emp.status === 'Active' ? 'active' : 'inactive'}">${emp.status}</td>
+          </tr>
+        `;
+      });
+
+      section.classList.remove("hidden");
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+
+</body>
+</html>

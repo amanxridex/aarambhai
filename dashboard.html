@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Aarambh Metrics</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <h1>Aarambh Metrics</h1>
+      <span>Real Estate Bot Analytics</span>
+    </div>
+
+    <div class="top-actions">
+      <select>
+        <option>Last 7 Days</option>
+        <option>Last 30 Days</option>
+        <option>Custom</option>
+      </select>
+
+      <select>
+        <option>All Properties</option>
+        <option>Aarambh Heights</option>
+        <option>Green View</option>
+      </select>
+
+      <button onclick="window.location.href='manage-team.html'">
+      Manage Team
+      </button>
+  </header>
+
+  <!-- ================= MAIN ================= -->
+  <main class="dashboard">
+
+    <!-- KPI SECTION -->
+    <section class="kpi-section">
+      <div class="kpi-card">
+        <a href="total-conversations.html" class="kpi-card link-card"></a>
+        <p>Total Conversations</p>
+        <h2>12,480</h2>
+        <span class="up">▲ 18%</span>
+      </div>
+
+      <div class="kpi-card">
+        <p>Leads Captured</p>
+        <h2>2,140</h2>
+        <span class="up">▲ 11%</span>
+      </div>
+
+      <div class="kpi-card">
+        <a href="site-visit-requests.html" class="kpi-card link-card"></a>
+        <p>Site Visit Requests</p>
+        <h2>640</h2>
+        <span class="up">▲ 6%</span>
+      </div>
+
+      <div class="kpi-card">
+        <p>Conversion Rate</p>
+        <h2>29%</h2>
+        <span class="down">▼ 3%</span>
+      </div>
+    </section>
+
+    <!-- FUNNEL + BOT -->
+    <section class="grid-two">
+      <div class="card">
+        <h3>Lead Funnel</h3>
+
+        <div class="row"><span>Visitors</span><b>12,480</b></div>
+        <div class="row"><span>Chat Started</span><b>8,120</b></div>
+        <div class="row"><span>Property Interest</span><b>4,960</b></div>
+        <div class="row"><span>Contact Shared</span><b>2,140</b></div>
+        <div class="row"><span>Site Visits</span><b>640</b></div>
+      </div>
+
+      <div class="card">
+        <h3>Bot Performance</h3>
+
+        <div class="row"><span>Avg Response Time</span><b>0.9s</b></div>
+        <div class="row"><span>Bot Handled</span><b>84%</b></div>
+        <div class="row"><span>Human Takeover</span><b>16%</b></div>
+        <div class="row"><span>Fallback Rate</span><b>3.2%</b></div>
+      </div>
+    </section>
+
+    <!-- PROPERTY TABLE -->
+    <section class="card">
+      <h3>Property Performance</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Chats</th>
+            <th>Leads</th>
+            <th>Conversion</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Aarambh Heights</td>
+            <td>3240</td>
+            <td>620</td>
+            <td>32%</td>
+            <td class="hot">Hot</td>
+          </tr>
+          <tr>
+            <td>Green View Residency</td>
+            <td>2120</td>
+            <td>310</td>
+            <td>19%</td>
+            <td>Average</td>
+          </tr>
+          <tr>
+            <td>Elite Commercial Hub</td>
+            <td>1480</td>
+            <td>120</td>
+            <td>8%</td>
+            <td class="cold">Cold</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- AI INSIGHTS -->
+    <section class="insight">
+      <h3>AI Insight</h3>
+      <p>
+        Aarambh Heights is converting <b>32% better</b> than average.
+        Most high-intent leads are coming between <b>6–9 PM</b>.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- ================= CONVERSATION INSIGHTS ================= -->
+<section class="card insights-section">
+  <h3>Conversation Insights</h3>
+
+  <div class="insight-list">
+    <div class="insight-item">
+      <span>💰 Price Related Queries</span>
+      <strong>38%</strong>
+    </div>
+    <div class="insight-item">
+      <span>📍 Location Queries</span>
+      <strong>24%</strong>
+    </div>
+    <div class="insight-item">
+      <span>🏦 EMI / Loan Questions</span>
+      <strong>17%</strong>
+    </div>
+    <div class="insight-item">
+      <span>📅 Possession Timeline</span>
+      <strong>11%</strong>
+    </div>
+    <div class="insight-item">
+      <span>📄 Legal / Documents</span>
+      <strong>10%</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TIME INTELLIGENCE ================= -->
+<section class="card time-section">
+  <h3>Time Intelligence</h3>
+
+  <div class="time-grid">
+    <div class="time-box">
+      <p>Best Enquiry Time</p>
+      <h2>6 PM – 9 PM</h2>
+      <span>42% of high-intent leads</span>
+    </div>
+
+    <div class="time-box">
+      <p>Best Performing Day</p>
+      <h2>Saturday</h2>
+      <span>Weekend traffic peak</span>
+    </div>
+
+    <div class="time-box">
+      <p>Lowest Activity</p>
+      <h2>11 PM – 6 AM</h2>
+      <span>Minimal conversions</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LEAD QUALITY SNAPSHOT ================= -->
+<section class="card quality-section">
+  <h3>Lead Quality Snapshot</h3>
+
+  <div class="quality-grid">
+    <div class="quality-card high">
+      <p>High Intent</p>
+      <h2>38%</h2>
+      <span>Ready to buy</span>
+    </div>
+
+    <div class="quality-card medium">
+      <p>Medium Intent</p>
+      <h2>44%</h2>
+      <span>Needs follow-up</span>
+    </div>
+
+    <div class="quality-card low">
+      <p>Low Intent</p>
+      <h2>18%</h2>
+      <span>Browsing stage</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
